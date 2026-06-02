@@ -1,0 +1,66 @@
+import java.util.*;
+
+public class AIRecommendationSystem {
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Items and their tags
+        Map<String, List<String>> items = new HashMap<>();
+
+        items.put("Python Programming",
+                Arrays.asList("coding", "technology", "python"));
+        items.put("Data Science",
+                Arrays.asList("data", "technology", "analytics"));
+        items.put("Machine Learning",
+                Arrays.asList("ai", "technology", "data"));
+        items.put("Web Development",
+                Arrays.asList("coding", "design", "technology"));
+        items.put("Graphic Design",
+                Arrays.asList("design", "creativity", "art"));
+        items.put("Digital Marketing",
+                Arrays.asList("marketing", "business", "social media"));
+
+        // User input
+        System.out.print("Enter your interests (comma-separated): ");
+        String input = sc.nextLine().toLowerCase();
+
+        String[] interests = input.split(",");
+
+        // Store recommendations with scores
+        Map<String, Integer> recommendations = new HashMap<>();
+
+        for (Map.Entry<String, List<String>> entry : items.entrySet()) {
+            int score = 0;
+
+            for (String interest : interests) {
+                interest = interest.trim();
+
+                if (entry.getValue().contains(interest)) {
+                    score++;
+                }
+            }
+
+            if (score > 0) {
+                recommendations.put(entry.getKey(), score);
+            }
+        }
+
+        // Display recommendations
+        System.out.println("\nRecommended Items:");
+
+        if (recommendations.isEmpty()) {
+            System.out.println("No recommendations found.");
+        } else {
+            recommendations.entrySet()
+                    .stream()
+                    .sorted((a, b) -> b.getValue() - a.getValue())
+                    .forEach(entry ->
+                            System.out.println(entry.getKey()
+                                    + " (Match Score: "
+                                    + entry.getValue() + ")"));
+        }
+
+        sc.close();
+    }
+}
